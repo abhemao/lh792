@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>剧中乐队简介 - Girls Band Cry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: url("background3.jpg") center/cover no-repeat fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            backdrop-filter: blur(6px);
+            padding: 50px 20px;
+            padding-top: 80px; /* 确保有顶部间距，防止遮挡 */
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.92);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #3498db;
+            border-radius: 2px;
+            animation: lineGrow 1.5s ease-out;
+        }
+        .bands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        .band-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            border-top: 5px solid #3498db;
+            opacity: 0;
+            animation: cardRise 0.8s ease-out forwards;
+        }
+        .band-card:nth-child(1) { animation-delay: 0.2s; }
+        .band-card:nth-child(2) { animation-delay: 0.4s; }
+        .band-card:nth-child(3) { animation-delay: 0.6s; }
+        .band-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        .band-card h2 {
+            font-size: 1.8rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .band-card h2 i {
+            color: #3498db;
+            font-size: 1.5rem;
+        }
+        .band-type {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            display: inline-block;
+            padding: 5px 10px;
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 20px;
+        }
+        .band-desc {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #34495e;
+        }
+
+        /* 新增：乐队卡片内媒体布局（图片 + 文本） */
+        .band-media {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+        .band-img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid rgba(52,152,219,0.08);
+            flex: 0 0 160px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+        .band-text {
+            flex: 1 1 auto;
+        }
+
+        /* 新增：统一右上角导航样式（与其它页面完全一致） */
+        .top-nav{
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(4px);
+            padding:10px 14px;
+            border-radius:12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            z-index:1000;
+        }
+        .top-nav .nav-links{ display:flex; gap:14px; align-items:center; }
+        .top-nav a{ color:#2c3e50; text-decoration:none; font-weight:600; padding:6px 8px; }
+        .top-nav a:hover{ color:#e74c3c; }
+        .top-nav .active{ color:#e74c3c; border-bottom:3px solid #e74c3c; padding-bottom:4px; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes lineGrow {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+        @keyframes cardRise {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2rem; }
+            .back-link { top: 20px; left: 20px; padding: 8px 15px; font-size: 1rem; }
+            .band-media { flex-direction: column; align-items: center; text-align: center; }
+            .band-img { width: 100%; height: auto; max-width: 320px; }
+            .band-text { width: 100%; }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+	<!-- 新增：右上角统一导航 -->
+	<nav class="top-nav" aria-label="主导航">
+		<div class="nav-links">
+			<a href="../index.html">首页</a>
+			<a href="page1.html">本作简介</a>
+			<a href="page2.html">乐队简介</a>
+			<a href="page3.html">乐队成员简介</a>
+			<a href="page4.html">乐队代表作</a>
+			<a href="page5.html">原作链接</a>
+		</div>
+	</nav>
+
+    <div class="container">
+        <h1>剧中乐队简介</h1>
+        <div class="bands-grid">
+            <div class="band-card">
+                <!-- 改为媒体布局：图片在左，文本在右（移动端垂直排列） -->
+                <div class="band-media">
+                    <img src="../images/qq_pic_merged_1763992842595.jpg" alt="有刺无刺 乐队照片" class="band-img">
+                    <div class="band-text">
+                        <h2><i class="fas fa-guitar"></i> 有刺无刺</h2>
+                        <span class="band-type">图标中的乐队名可以拆分为TOGE-NASHI TOGE-ARI，简称TOGETOGE，意思为无刺有刺。乐队名是在企划会议上十分随意地决定的，灵感可能来自于一种昆虫。在TV动画中，乐队名是仁菜根据现场观众穿着的衣服即兴命名的。现场观众穿着的衣服上写着是一种名称奇特的昆虫。该昆虫是尖刺叶甲虫中无刺的变种（有刺无刺尖刺叶甲虫）由于名称奇特，成为了一种受大众关注的昆虫。取这个名字可能也有刻意营造成带刺感觉的想法。乐队曲风为流行朋克。</span>
+                        <span class="band-type">有刺无刺是剧中主要乐队，由主唱井芹仁菜、吉他手河原木桃香、鼓手安和昴、键盘手海老冢智、贝斯手RUPA组成。五个人以“在武道馆开演出”为目标而努力，用呐喊对抗孤独，用音乐消解彷徨。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="bands-grid">
+            <div class="band-card">
+                <!-- 为 Diamond Dust 同样加入图片 -->
+                <div class="band-media">
+                    <img src="../images/DD.webp" alt="Diamond Dust 乐队照片" class="band-img">
+                    <div class="band-text">
+                        <h2><i class="fas fa-guitar"></i> Diamond Dust（钻石星尘）</h2>
+                        <span class="band-type">（剧中次要乐队）</span>
+                        <span class="band-type">Diamond Dust的图标为雪花的形状。图标中的文字仅由直线组成，也许与钻石星尘为晶体的特性有关。在剧情中，Diamond Dust是由河原木桃香、凛、奈奈、爱四人在高中时创建的乐队。在约三年的活动期间推出了空の箱在内等歌曲及唱片，但始终未能获得足够人气。以传统本格乐队为目标的四人最终接受事务所的建议，改变自己的形象和曲风，包装成偶像系少女乐队出道。成员之一的桃香始终未能接受自己为了获得人气而放弃自己的音乐风格，离开了Diamond Dust。其后，事务所起用了新主唱雏（与井芹仁菜为高中同学），乐队再次展开活动。新Diamond Dust四人都采用了非常常见的名字，且并没有公布姓氏，可能为角色的艺名。为了突出个人形象，新Diamond Dust的四人均有染发。</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

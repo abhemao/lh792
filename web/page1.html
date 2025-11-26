@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>本作简介 - Girls Band Cry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: url("background2.jpg") center/cover no-repeat fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            backdrop-filter: blur(6px);
+            padding: 50px 20px;
+            padding-top: 80px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.9);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        /* 替换/新增：统一右上角导航样式（与其它页面完全一致） */
+.top-nav{
+    position: fixed;
+    right: 20px;
+    top: 20px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(4px);
+    padding:10px 14px;
+    border-radius:12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    z-index:1000;
+}
+.top-nav .nav-links{ display:flex; gap:14px; align-items:center; }
+.top-nav a{ color:#2c3e50; text-decoration:none; font-weight:600; padding:6px 8px; }
+.top-nav a:hover{ color:#e74c3c; }
+.top-nav .active{ color:#e74c3c; border-bottom:3px solid #e74c3c; padding-bottom:4px; }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: #e74c3c;
+            border-radius: 2px;
+            animation: lineGrow 1.5s ease-out;
+        }
+        .intro-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            gap: 40px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .text-section {
+            flex: 1 1 600px;
+        }
+        .text-section p {
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        .text-section p:nth-child(1) { animation-delay: 0.2s; }
+        .text-section p:nth-child(2) { animation-delay: 0.4s; }
+        .text-section p:nth-child(3) { animation-delay: 0.6s; }
+        .image-section {
+            flex: 1 1 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-section img {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            transform: translateY(30px);
+            opacity: 0;
+            animation: imageRise 1s ease-out forwards 0.8s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes lineGrow {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes imageRise {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .container { padding: 30px 20px; }
+            h1 { font-size: 2rem; }
+            .back-link { top: 20px; left: 20px; padding: 8px 15px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+	<!-- 替换/新增：统一右上角统一导航（代码与其它页面完全一致） -->
+	<nav class="top-nav" aria-label="主导航">
+    <div class="nav-links">
+        <a href="../index.html">首页</a>
+        <a href="page1.html">本作简介</a>
+        <a href="page2.html">乐队简介</a>
+        <a href="page3.html">乐队成员简介</a>
+        <a href="page4.html">乐队代表作</a>
+        <a href="page5.html">原作链接</a>
+    </div>
+</nav>
+
+    <div class="container">
+        <h1>本作简介</h1>
+        <div class="intro-content">
+            <div class="text-section">
+                <p>《少女乐队的呐喊》（GIRLS BAND CRY，俗称GBC）是由酒井和男执导、花田十辉担任总编剧、东映动画制作的原创电视动画作品。2023年4月24日，宣布制作电视动画片的消息。该片于2024年4月5日起播出。全13集。</p>
+                <p>不同于传统的乐队题材作品，本作深刻描绘了少女们在成长过程中面临的现实压力、内心挣扎与自我怀疑，通过音乐作为情感的出口，展现了“用呐喊反抗人生的痛苦”的核心立意。动画的画面风格细腻唯美，音乐制作阵容强大，多首原创歌曲与剧情深度融合，带来沉浸式的视听体验。</p>
+                <p>作品不仅聚焦于乐队的成长与舞台表现，更注重刻画角色之间的情感羁绊，传递出“即使不完美，也能彼此照亮”的温暖内核，成为近年来备受好评的音乐题材动画代表作之一。</p>
+                <p>“虽然这个世界总是背叛我们。虽然什么都不能称心如意。但是，因为我们想要喜欢某个东西。因为我们相信自己的容身之处就在某个地方。
+所以，我们歌唱。”<p>
+                <p>“无论是愤怒、喜悦还是悲伤，全都倾注其中。”<p>
+            </div>
+            <div class="image-section">
+                <img src="../images/1024px-Girls_Band_Cry_KV3.webp" alt="Girls Band Cry 动画海报">
+            </div>
+        </div>
+    </div>
+</body>
+</html>

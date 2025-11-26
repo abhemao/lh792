@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girls Band Cry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: url('./images/girls-band-cry-pv2.jpeg') center/cover no-repeat fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            backdrop-filter: blur(8px);
+            padding-top: 100px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+            animation: fadeIn 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 {
+            font-size: 4rem;
+            color: #ffffff;
+            text-shadow: none; /* 用背景和阴影代替文字模糊效果，保持清晰 */
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+            display: inline-block;
+            background: rgba(0,0,0,0.55);
+            padding: 12px 22px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+            backdrop-filter: blur(4px);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            display: inline-block;
+            background: rgba(0,0,0,0.55); /* 半透明深色背景，保证白底也能看清 */
+            padding: 8px 14px;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+            backdrop-filter: blur(4px);
+        }
+        .nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            width: 80%;
+            max-width: 1000px;
+            animation: slideUp 1.5s ease-out;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #fff;
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 15px 30px;
+            border: 2px solid rgba(255,255,255,0.8);
+            border-radius: 50px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        .nav-link:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-color: #fff;
+        }
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        .nav-link:active {
+            transform: translateY(-2px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .nav-link { font-size: 1rem; padding: 12px 20px; }
+        }
+        /* 已移除：统一右上角导航样式 .top-nav (删除相关 CSS) */
+
+        /* 防止 fixed 导航遮挡内容（移除，恢复原始间距） */
+        /* body{ padding-top: 100px; } */
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>GIRLS BAND CRY</h1>
+        <p class="subtitle">少女哭泣乐队 - 用呐喊对抗孤独</p>
+    </div>
+    <nav class="nav">
+        <a href="./web/page1.html" class="nav-link">本作简介</a>
+        <a href="./web/page2.html" class="nav-link">剧中乐队简介</a>
+        <a href="./web/page3.html" class="nav-link">乐队成员简介</a>
+        <a href="./web/page4.html" class="nav-link">乐队代表作</a>
+        <a href="./web/page5.html" class="nav-link">观看原作链接</a>
+    </nav>
+</body>
+</html>

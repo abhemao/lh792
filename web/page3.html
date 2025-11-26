@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>乐队成员简介 - Girls Band Cry</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: url("background4.jpg") center/cover no-repeat fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            backdrop-filter: blur(6px);
+            padding: 50px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.93);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.15);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+        /* 替换/新增：统一右上角导航样式（与其它页面完全一致） */
+        .top-nav{
+            position: fixed;
+            right: 20px;
+            top: 20px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(4px);
+            padding:10px 14px;
+            border-radius:12px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            z-index:1000;
+        }
+        .top-nav .nav-links{ display:flex; gap:14px; align-items:center; }
+        .top-nav a{ color:#2c3e50; text-decoration:none; font-weight:600; padding:6px 8px; }
+        .top-nav a:hover{ color:#e74c3c; }
+        .top-nav .active{ color:#e74c3c; border-bottom:3px solid #e74c3c; padding-bottom:4px; }
+
+        h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 60px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+        }
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #e74c3c;
+            border-radius: 2px;
+            animation: lineGrow 1.5s ease-out;
+        }
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 50px;
+        }
+        .member-card {
+            text-align: center;
+            background: #fff;
+            border-radius: 15px;
+            padding: 35px 20px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            opacity: 0;
+            animation: cardFloat 0.9s ease-out forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        .member-card:nth-child(1) { animation-delay: 0.2s; }
+        .member-card:nth-child(2) { animation-delay: 0.4s; }
+        .member-card:nth-child(3) { animation-delay: 0.6s; }
+        .member-card:nth-child(4) { animation-delay: 0.8s; }
+        .member-card:nth-child(5) { animation-delay: 1s; }
+        .member-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .member-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        .member-card:hover::before {
+            opacity: 1;
+        }
+        .member-avatar {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            overflow: hidden;
+            border: 8px solid rgba(231, 76, 60, 0.1);
+            transition: all 0.4s ease;
+        }
+        .member-card:hover .member-avatar {
+            border-color: rgba(231, 76, 60, 0.3);
+            transform: scale(1.05);
+        }
+        .member-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .member-name {
+            font-size: 1.6rem;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .member-role {
+            font-size: 1rem;
+            color: #e74c3c;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+        .member-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #34495e;
+            padding: 0 10px;
+        }
+        @keyframes fadeIn {
+            from  {opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes lineGrow {
+             from { width: 0; }
+             to { width: 100px; }
+         }
+         @keyframes cardFloat {
+             from { opacity: 0; transform: translateY(40px) scale(0.98); }
+             to { opacity: 1; transform: translateY(0) scale(1); }
+         }
+         @media (max-width: 768px) {
+             .container { padding: 30px 15px; }
+             h1 { font-size: 2rem; margin-bottom: 40px; }
+             .top-nav { right: 10px; top: 10px; padding: 8px 10px; }
+             .member-avatar { width: 130px; height: 130px; }
+         }
+     </style>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+ </head>
+ <body>
+     <!-- 新增/更新：右上角统一导航（代码与其它页面完全一致） -->
+     <nav class="top-nav" aria-label="主导航">
+         <div class="nav-links">
+             <a href="../index.html">首页</a>
+             <a href="page1.html">本作简介</a>
+             <a href="page2.html">乐队简介</a>
+             <a href="page3.html">乐队成员简介</a>
+             <a href="page4.html">乐队代表作</a>
+             <a href="page5.html">原作链接</a>
+         </div>
+     </nav>
+
+     <div class="container">
+         <h1>乐队成员背景简介</h1>
+         <div class="members-grid">
+             <div class="member-card">
+                 <div class="member-avatar">
+                     <img src="../images/02d1dc6be6f77892d33197c046f08ed6.jpg" alt="主唱：井芹仁菜">
+                 </div>
+                 <h2 class="member-name">井芹仁菜</h2>
+                 <p class="member-role">主唱</p>
+                 <p class="member-desc">井芹仁菜家里是传统严格的家长制家庭。父亲是学校口碑很高的老师，对她要求很高。小时候有一次她因为帮同学挡了风，成了被同学欺负的对象，不得不长期不上学。父亲并没有在她被欺负时支持她，反而更关注学校声誉，让她更无法信任家人。为了证明自己、也想反抗父亲，她独自离开家外出，开始追梦。</p>
+             </div>
+             <div class="member-card">
+                 <div class="member-avatar">
+                     <img src="../images/400 (1).jpg" alt="吉他手：河原木桃香">
+                 </div>
+                 <h2 class="member-name">河原木桃香</h2>
+                 <p class="member-role">吉他手</p>
+                 <p class="member-desc">桃香是前“钻石星尘”女子乐队的主唱和吉他手，还曾担任队长。因为不接受公司让乐队转型偶像路线，她离开了“钻石星尘”。之后桃香独自在城市里当街头艺人，和一个叫华男的男性朋友合租，一边打工，一边唱歌。她喜欢安慰身边的人，但对自己的挫折常常放不下。</p>
+             </div>
+             <div class="member-card">
+                 <div class="member-avatar">
+                     <img src="../images/400.jpg" alt="鼓手：安和昴">
+                 </div>
+                 <h2 class="member-name">安和昴</h2>
+                 <p class="member-role">鼓手</p>
+                 <p class="member-desc">安和昴是知名女演员安和天童的孙女。她之所以叫“昴”，是因为祖母当年出演过一部同名电影。虽然从小就在演艺圈环境里长大，经常作为有前途的新星拍广告，也一直就读于演艺学校。其实她并不真的想成为演员，最初只是希望通过亲身体验，让祖母死心、不要再执着于培养她。不过昴确实有表演天赋，还因为家族关系受到特殊照顾，这让她倍感压力。她一个人住在一栋带阁楼的时髦公寓里。</p>
+             </div>
+             <div class="member-card">
+                 <div class="member-avatar">
+                     <img src="../images/400 (2).jpg" alt="键盘手：海老冢智">
+                 </div>
+                 <h2 class="member-name">海老冢智</h2>
+                 <p class="member-role">键盘手</p>
+                 <p class="member-desc">小智出生时，是当地很有名的富家千金。从小学习钢琴，并多次获奖，对音乐很有天赋。16岁时，因为亲眼看到母亲出轨，对父母失望，选择离开家独立生活。现在，她和卢帕合租，两人一起养了壁虎和蛇。她在牛丼店兼职，同时和卢帕一起组建两人音乐组合，主攻网络音乐。爱好是养爬行动物。</p>
+             </div>
+             <div class="member-card">
+                 <div class="member-avatar">
+                     <img src="../images/400 (3).jpg" alt="贝斯手：卢帕">
+                 </div>
+                 <h2 class="member-name">卢帕</h2>
+                 <p class="member-role">贝斯手</p>
+                 <p class="member-desc">卢帕出生在南亚的某个地方。小时候因为一次事故，失去了家人，和父母永别。这些经历让她很珍惜身边的人，对“家人”有特别的感受。她温柔高大，混血的外表非常引人注目，在团队中是年纪最大的成员，是大家可以依靠的主心骨。</p>
+             </div>
+         </div> <!-- .members-grid -->
+     </div> <!-- .container -->
+ </body>
+ </html>
